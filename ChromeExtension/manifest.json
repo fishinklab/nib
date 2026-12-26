@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "default_locale": "zh_CN",
+  "name": "__MSG_extName__",
+  "version": "1.1.4",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv6pkF1aqTSHprn2xmMu+WJv3038x4xsOl1WmIKQG/gGlWacMsTkfAX2TtkhEbEm6Yy8yPlN2iiL+fqNBK3w/8LKOcbuRUanpuvEIw/dcBxqm+xFMsiVIZZzHKJZ5XQLWUDCl353Fe6P4UT4CwUhR3ExpVsAKsuqxp9k1aDed4+q61RIlQcZKewV+5HDKVxZ+Ms/WTu42Fsg5/8PN22YE5LWofK6xnmYcTb14wP9OqfFllWX7SdXbXnQmADo9uYjcyAj0sz1H9baVL8MHQn+j7UmADeD2hiq6FZlG5O8bpsllo0oFjrK1xsgl7Xl3+A55eq0fNLTic6sTxSMaFR3AsQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "tabs",
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "extractors.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_title": "__MSG_extName__"
+  }
+}

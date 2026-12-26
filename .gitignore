@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+.DS_Store
+*.[pP][eE][mM]
+*.key
+*.p12
+*.tmp
+*.log
+*.app/
+DerivedData/
+tmp/
+.temp/
+.tmp/
