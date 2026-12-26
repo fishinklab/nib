@@ -17,7 +17,7 @@
 Builds use local ad-hoc signing by default, so no paid Apple Developer account is required:
 
 ```bash
-git clone https://github.com/imfishink/nib.git
+git clone https://github.com/fishinklab/nib.git
 cd nib
 ./Scripts/install.sh
 open ~/Applications/Nib.app

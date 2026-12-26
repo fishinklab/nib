@@ -17,7 +17,7 @@
 默认用本地 ad-hoc 自签，不需要付费 Apple 开发者账号：
 
 ```bash
-git clone https://github.com/imfishink/nib.git
+git clone https://github.com/fishinklab/nib.git
 cd nib
 ./Scripts/install.sh
 open ~/Applications/Nib.app
