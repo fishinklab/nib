@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" width="96" height="96" alt="落笔 Nib" />
+  <img src="docs/hero.png" width="100%" alt="落笔 Nib 功能与实机界面总览" />
 </p>
 
 <h1 align="center">落笔 · Nib</h1>
@@ -12,17 +12,9 @@
   简体中文 | <a href="README.en.md">English</a>
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/float-video.png" width="600" alt="视频精确秒数、端侧语音与截图浮窗" />
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/float-dark.png" width="600" alt="深色原生毛玻璃常规网页浮窗" />
-</p>
-
 ## 安装
 
-环境要求：macOS 26.0 及以上（使用系统原生端侧 `SpeechAnalyzer`）、Swift 6+（Xcode Command Line Tools 即可，无需安装完整 Xcode）。默认使用本地 ad-hoc 自签，不需要付费 Apple 开发者账号。
+默认使用本地 ad-hoc 自签，无需付费 Apple 开发者账号，3 步即可跑起来：
 
 ```bash
 git clone https://github.com/imfishink/nib.git
@@ -31,26 +23,28 @@ cd nib
 open ~/Applications/Nib.app
 ```
 
-安装脚本会把 `Nib.app` 编译到 `~/Applications/Nib.app` 并自动注册 Chrome Native Messaging Host。启动后常驻顶部菜单栏，不占 Dock。
+安装脚本会将 `Nib.app` 编译到 `~/Applications/Nib.app` 并自动注册 Chrome Native Messaging Host。启动后常驻顶部菜单栏，不占 Dock。
 
-如需抓取 Chrome 网页划选引文、YouTube / 抖音精确秒数与离线快照，再做一次扩展加载即可：
+如需抓取 Chrome 网页划选引文、YouTube / 抖音精确秒数与离线快照，再做一次扩展加载：
 
 1. 在 Chrome 打开 `chrome://extensions/`，开启右上角开发者模式；
 2. 点击加载已解压的扩展程序，选择本仓库下的 `ChromeExtension/` 目录。
 
-## 它做什么
+## 环境要求
 
-- **全屏不切屏悬浮**：基于原生 Swift（AppKit + SwiftUI）非激活 `NSPanel`，在全屏浏览器、视频或 PDF 上呼出浮窗不会退出全屏、不会切桌面；关闭后焦点自动还给原窗口，支持按显示器记住拖动位置。
-- **Chrome 视频精确秒数与回跳**：配套轻量化 MV3 扩展通过本地 Native Messaging 通信（不开放网络端口）。YouTube 生成 `&t=<秒数>s` 直链；抖音网页版（推荐流、详情页、主页弹窗）提取真实作品 ID 与 `#nibtime=<秒数>`，在 Chrome 点开时由扩展自动跳回该秒；普通网页同步抓标题、链接和当前划选段落。
-- **后台静默离线快照**：按回车确认保存后，后台静默留一份本地快照到 `snapshots/`，不拖慢保存。普通网页存阅读模式纯 Markdown，YouTube / 抖音视频存当前画面 JPEG，原链接失效后依然能看。
-- **确认笔记与草稿隔离**：按 `Enter` 写入月度 Markdown 文件；未保存就按 `Esc` 或点击外部关闭的内容会收进独立草稿区，不混进正式笔记，下次唤起始终抓取当前新页面。点击顶部菜单栏图标可在抽屉里切换今日和草稿，也可按 `⌘ + F` 过滤。
-- **端侧语音与系统选区截图**：调用 macOS 26 原生端侧语音转写（仅离线，不上传音频）；选区截图直接调用系统 `screencapture` 写入临时文件，不覆盖剪贴板。所有权限均在首次用到时按需触发。
+- 系统：macOS 26.0 及以上（端侧离线语音依赖系统原生 `SpeechAnalyzer`）
+- 编译工具：Swift 6+（Xcode Command Line Tools 即可，无需安装完整 Xcode）
+- 浏览器（可选，推荐）：Google Chrome（用于精确视频秒数、划选引文、离线快照与抖音时间回跳；不装扩展也可记录普通网页与桌面软件）
 
-<p align="center">
-  <img src="docs/screenshots/drawer.png" width="340" alt="菜单栏抽屉与今日草稿选项卡" />
-</p>
+## 详细功能
 
-## 常用快捷键
+- **全屏不切屏悬浮**：原生 Swift（AppKit + SwiftUI）非激活 `NSPanel`，在全屏浏览器、视频或 PDF 上呼出浮窗不会退出全屏、不会切桌面；支持浅色与深色动态毛玻璃、动态自适应输入高度，关闭后焦点自动交还原窗口，并按显示器记住拖动位置。
+- **Chrome 视频精确秒数与回跳**：配套轻量化 MV3 扩展通过本地 Native Messaging 通信（不开放网络端口），支持多 Profile 聚焦防串号。YouTube 自动生成 `&t=<秒数>s` 直链；抖音网页版（推荐流、详情页、主页弹窗）提取真实作品 ID 与 `#nibtime=<秒数>`，在 Chrome 点开时由扩展自动跳回该秒；普通网页同步抓标题、规范链接和当前划选段落。
+- **后台静默离线快照**：按回车确认保存后，后台静默留一份本地快照到 `snapshots/`，不阻塞保存流程。普通网页存阅读模式纯 Markdown，YouTube / 抖音视频存当前画面 JPEG，原链接失效后依然能看。
+- **确认笔记与草稿隔离**：按 `Enter` 写入月度 Markdown 文件；未保存就按 `Esc` 或点击外部关闭的内容会收进独立草稿区，不混入正式笔记，下次唤起始终抓取当前新页面。点顶部菜单栏图标可在抽屉中切换今日与草稿，点击来源或时间戳直接跳回原页，按 `⌘ + F` 可过滤记录。
+- **端侧语音与系统选区截图**：调用 macOS 26 原生端侧语音转写（仅离线，不上传音频）；选区截图调用系统 `screencapture` 写入临时文件，不覆盖剪贴板，浮窗内支持 `⌘V` 贴图、拖图与缩略图点击预览。所有系统权限均按需触发。
+
+### 常用快捷键
 
 | 快捷键 | 动作 |
 |---|---|
@@ -63,9 +57,9 @@ open ~/Applications/Nib.app
 | `⌘ + Backspace` | 剥离当前自动抓取的来源 |
 | `⌘ + F` | 在菜单栏抽屉内呼出或隐藏搜索框 |
 
-## 本地 Markdown 结构
+### 本地 Markdown 结构
 
-默认保存在 `~/Documents/Nib Inbox/`，可在设置中改成任意本地或网盘同步目录：
+默认保存在 `~/Documents/Nib Inbox/`，可在设置中更改为任意本地或同步目录：
 
 ```text
 Nib Inbox/
@@ -77,7 +71,7 @@ Nib Inbox/
     └── 20261222-164803-E5F6A7B8.md
 ```
 
-每条记录用隐藏 HTML 注释包裹，支持原地补改、撤销和异步回填快照，在普通 Markdown 编辑器里阅读也保持干净：
+每条记录用隐藏 HTML 注释包裹，支持原地补改、撤销和异步回填快照，在普通 Markdown 编辑器中保持干净可读：
 
 ```markdown
 <!-- nib:{"allowBackfill":false,"author":"@剪辑笔记","id":"9F2C1A4B-8E7D-4C3A-B1F2-5D6E7A8B9C0D","positionSec":252.4,"snapshot":"snapshots/20261222-153012-9F2C1A4B.jpg","sourceApp":"Chrome","sourceStatus":"captured","sourceUrl":"https://www.douyin.com/video/7400000000000000001#nibtime=252.4","title":"声音提前半秒的 J-Cut 剪辑技巧","triggeredAtMs":1797924612000,"v":1,"videoId":"7400000000000000001"} -->
@@ -90,7 +84,7 @@ Nib Inbox/
 <!-- /nib:9F2C1A4B-8E7D-4C3A-B1F2-5D6E7A8B9C0D -->
 ```
 
-## 常见问题
+## FAQ
 
 ### 为什么要求 macOS 26 及以上？
 
@@ -112,6 +106,6 @@ Nib Inbox/
 
 运行 `swift test` 执行 Swift 单元测试，或运行 `./Scripts/verify-smoke.sh` 执行含无头 Chrome E2E、严签与离屏界面检查的完整冒烟验证。
 
-## License
+## 开源许可
 
-[MIT](LICENSE)
+[MIT License](LICENSE)
