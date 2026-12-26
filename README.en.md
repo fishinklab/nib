@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.png" width="100%" alt="Nib overview showing video capture bar, dark vibrancy bar, menu bar drawer, and local Markdown output" />
+  <img src="docs/demo.gif" width="100%" alt="Nib silent demo showing quick capture with exact video timestamp and menu bar drawer" />
 </p>
 
 <h1 align="center">Nib (落笔)</h1>
@@ -23,7 +23,7 @@ cd nib
 open ~/Applications/Nib.app
 ```
 
-The install script builds `~/Applications/Nib.app` and registers the Chrome Native Messaging Host automatically. Nib stays in the menu bar with no Dock icon.
+The script builds `~/Applications/Nib.app` and registers the Chrome Native Messaging Host automatically. Nib stays in the menu bar with no Dock icon.
 
 To enable selected-text quotes, exact YouTube/Douyin timestamps, and offline snapshots in Chrome, load the unpacked extension once:
 
@@ -32,17 +32,25 @@ To enable selected-text quotes, exact YouTube/Douyin timestamps, and offline sna
 
 ## Requirements
 
-- OS: macOS 26.0 or later (uses Apple's on-device `SpeechAnalyzer`)
+- OS: macOS 26.0 or later (uses Apple's native on-device `SpeechAnalyzer`)
 - Toolchain: Swift 6+ (Xcode Command Line Tools are sufficient; full Xcode is not required)
 - Browser (optional, recommended): Google Chrome for exact video timestamps, selected-text quotes, offline snapshots, and Douyin deep-seek jump
 
 ## Features
 
-- **Fullscreen-safe floating bar**: Native Swift (AppKit + SwiftUI) non-activating `NSPanel` that floats over fullscreen browsers, videos, and PDFs without switching Spaces. Supports native light/dark vibrancy, auto-growing input height, per-display drag position memory, and seamless focus handback.
+- **Fullscreen-safe floating bar**: Native Swift (AppKit + SwiftUI) non-activating `NSPanel` that floats over fullscreen browsers, videos, and PDFs without exiting fullscreen or switching Spaces. Supports native light/dark vibrancy, auto-growing input height, per-display drag position memory, and seamless focus handback.
 - **Exact Chrome video timestamps and deep jump**: Lightweight MV3 extension over local Native Messaging (no listening network ports) with multi-profile focus isolation. YouTube generates `&t=<sec>s` links; Douyin web (feed, detail page, and profile modal) extracts the canonical video ID with `#nibtime=<sec>` and automatically seeks back when reopened in Chrome; regular web pages capture title, canonical URL, and selected text.
 - **Silent offline snapshots**: After pressing Return, Nib asynchronously saves a reader-mode Markdown snapshot for web pages or a visible-tab JPEG frame for videos under `snapshots/` without delaying capture.
 - **Confirmed notes vs. isolated drafts**: Pressing Return appends to the monthly Markdown file. Dismissing unsaved text or screenshots (`Esc` or clicking away) moves them into an isolated Drafts tab without polluting notes, while the next invocation always starts fresh for your current context. Click the menu bar icon to browse Today and Drafts, click sources or timestamps to jump back, or press `⌘ + F` to filter.
-- **On-device voice and selection screenshots**: Uses macOS 26's native on-device speech transcription (offline-only, never uploads audio) and invokes system `screencapture` to a temporary file without overwriting your clipboard, with `⌘V` image paste, drag-and-drop, and thumbnail preview. All permissions are requested strictly on demand.
+- **On-device voice and selection screenshots**: Uses macOS 26's native on-device speech transcription (offline-only, never uploads audio) and invokes system `screencapture` to a temporary file without touching your clipboard, with `⌘V` image paste, drag-and-drop, and thumbnail preview. All permissions are requested strictly on demand.
+
+<p align="center">
+  <img src="docs/screenshots/float-dark.png" width="580" alt="Dark native vibrancy floating capture bar" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/float-video.png" width="580" alt="Floating bar with video timestamp, on-device dictation, and thumbnail" />
+</p>
 
 ### Shortcuts
 
@@ -86,25 +94,40 @@ Each entry is wrapped in hidden HTML comment anchors for atomic amends, undo, an
 
 ## FAQ
 
-### Why does Nib require macOS 26 or later?
+<details>
+<summary>Why does Nib require macOS 26 or later?</summary>
 
-On-device voice transcription uses `SpeechAnalyzer` / `SpeechTranscriber` introduced in macOS 26, avoiding bundling hundreds of megabytes of local speech models inside a menu bar utility.
+On-device voice transcription uses `SpeechAnalyzer` / `SpeechTranscriber` introduced in macOS 26, avoiding bundling hundreds of megabytes of third-party speech models inside a menu bar utility.
 
-### Will macOS ask for permissions again after rebuilding?
+</details>
+
+<details>
+<summary>Will macOS ask for permissions again after rebuilding?</summary>
 
 Ad-hoc signatures change across rebuilds, which may require re-approving Accessibility or Screen Recording. If you have a local Apple Development certificate, build with `NIB_SIGN_IDENTITY=auto ./Scripts/install.sh` to keep granted permissions across updates.
 
-### Is `key` in `ChromeExtension/manifest.json` a private key?
+</details>
+
+<details>
+<summary>Is <code>key</code> in <code>ChromeExtension/manifest.json</code> a private key?</summary>
 
 No. It is strictly an RSA public key documented by Chrome to keep unpacked extension IDs deterministic for Native Messaging allowlists. No private keys exist in this repository.
 
-### Does Nib send data to any server?
+</details>
+
+<details>
+<summary>Does Nib send data to any server?</summary>
 
 No. Notes, drafts, screenshots, offline snapshots, and voice transcription stay strictly on your Mac.
 
-### How do I run the test suite?
+</details>
+
+<details>
+<summary>How do I run the test suite?</summary>
 
 Run `swift test` for Swift unit tests, or `./Scripts/verify-smoke.sh` for the full smoke suite (unit tests, headless Chrome E2E, strict codesign verification, and UI snapshot checks).
+
+</details>
 
 ## License
 
